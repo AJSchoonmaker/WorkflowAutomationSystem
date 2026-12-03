@@ -3,7 +3,7 @@
 <head>
     <title>NYC Infrastructure Workflow System</title>
 
-    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 
     <style>
         html, body {
@@ -357,8 +357,8 @@
     <h1>NYC Infrastructure Workflow Automation System</h1>
 
     <div id="top-admin-panel">
-        <input type="password" id="admin-password" placeholder="Admin password" />
-        <button id="admin-login-btn">Login</button>
+        <input type="password" id="admin-password" placeholder="Any demo value" />
+        <button id="admin-login-btn">Enable demo controls</button>
         <button id="admin-logout-btn" style="display:none;">Logout</button>
         <div id="admin-status">Admin controls are locked.</div>
     </div>
@@ -498,7 +498,7 @@
     </aside>
 </div>
 
-<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <script src="storage.js"></script>
 <script src="complaints.js"></script>
@@ -506,6 +506,7 @@
 <script src="admin.js"></script>
 <script src="grid.js"></script>
 <script src="map.js"></script>
+<script src="dashboard-sync.js"></script>
 
 </body>
 </html>

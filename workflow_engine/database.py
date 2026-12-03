@@ -3,7 +3,10 @@ from datetime import datetime
 import uuid
 
 
-DATABASE_NAME = "workflow.db"
+from pathlib import Path
+import os
+
+DATABASE_NAME = os.environ.get("WORKFLOW_DB", str(Path(__file__).resolve().with_name("workflow.db")))
 
 
 def get_connection():

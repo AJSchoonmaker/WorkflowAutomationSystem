@@ -1,3 +1,6 @@
+function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
 function selectGridCell(gridCell) {
 
     AppState.selectedCell = gridCell;
@@ -61,7 +64,7 @@ function renderSearchResults() {
     if (matches.length === 0) {
         container.className = "empty-text";
         container.innerHTML =
-            `No matches found for "${AppState.activeSearchTerm}".`;
+            `No matches found for "${escapeHtml(AppState.activeSearchTerm)}".`;
 
         return;
     }
@@ -71,18 +74,18 @@ function renderSearchResults() {
     container.innerHTML = `
         <div class="empty-text" style="margin-bottom:10px;">
             Found ${matches.length} result(s) for
-            "${AppState.activeSearchTerm}".
+            "${escapeHtml(AppState.activeSearchTerm)}".
         </div>
 
         ${matches.map(match => `
             <div class="search-result-item">
 
-                <strong>${match.complaint.category}</strong>
+                <strong>${escapeHtml(match.complaint.category)}</strong>
 
                 <div class="search-meta">
                     Grid: ${match.cell.id}<br>
-                    Size: ${match.complaint.size}<br>
-                    Quantity: ${match.complaint.quantity}<br>
+                    Size: ${escapeHtml(match.complaint.size)}<br>
+                    Quantity: ${escapeHtml(match.complaint.quantity)}<br>
                     Score: ${match.complaint.score}<br>
                     Submitted:
                     ${formatTimestamp(match.complaint.submittedAt)}
@@ -181,14 +184,14 @@ function renderComplaintList() {
             <div class="complaint-item">
 
                 <strong>
-                    #${index + 1} ${item.complaint.category}
+                    #${index + 1} ${escapeHtml(item.complaint.category)}
                 </strong>
 
                 <div class="complaint-meta">
                     Grid: ${item.cell.id}<br>
                     Priority Score: ${item.complaint.score}<br>
-                    Size: ${item.complaint.size}<br>
-                    Quantity: ${item.complaint.quantity}<br>
+                    Size: ${escapeHtml(item.complaint.size)}<br>
+                    Quantity: ${escapeHtml(item.complaint.quantity)}<br>
                     Submitted:
                     ${formatTimestamp(item.complaint.submittedAt)}
                 </div>
@@ -212,7 +215,7 @@ function renderComplaintList() {
                 ${AppState.isAdmin ? `
                     <button
                         class="delete-complaint-btn remove-btn"
-                        data-id="${item.complaint.id}"
+                        data-id="${escapeHtml(item.complaint.id)}"
                     >
                         Remove
                     </button>
@@ -397,13 +400,13 @@ function renderSelectedZoneDetails() {
                         <div class="zone-complaint-item" style="margin-top:10px;">
 
                             <strong>
-                                #${index + 1} ${complaint.category}
+                                #${index + 1} ${escapeHtml(complaint.category)}
                             </strong>
 
                             <div class="zone-meta">
                                 Priority Score: ${complaint.score}<br>
-                                Size: ${complaint.size}<br>
-                                Quantity: ${complaint.quantity}<br>
+                                Size: ${escapeHtml(complaint.size)}<br>
+                                Quantity: ${escapeHtml(complaint.quantity)}<br>
                                 Submitted:
                                 ${formatTimestamp(complaint.submittedAt)}
                             </div>

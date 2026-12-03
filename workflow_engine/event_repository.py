@@ -1,10 +1,8 @@
-import sqlite3
-
-DB_NAME = "workflow.db"
+from database import get_connection
 
 def create_event_table():
 
-    conn = sqlite3.connect(DB_NAME)
+    conn = get_connection()
     cursor = conn.cursor()
 
     cursor.execute("""
@@ -27,7 +25,7 @@ def create_event_table():
 
 def insert_event(event):
 
-    conn = sqlite3.connect(DB_NAME)
+    conn = get_connection()
     cursor = conn.cursor()
 
     cursor.execute("""
@@ -58,7 +56,7 @@ def insert_event(event):
 
 def get_events():
 
-    conn = sqlite3.connect(DB_NAME)
+    conn = get_connection()
     cursor = conn.cursor()
 
     cursor.execute("SELECT * FROM events")

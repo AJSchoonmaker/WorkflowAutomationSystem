@@ -1,5 +1,5 @@
 from engine.rules import calculate_priority
-from database.event_repository import insert_event
+from event_repository import insert_event
 from database import update_complaint_status, insert_workflow_run
 
 
