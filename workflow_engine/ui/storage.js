@@ -1,7 +1,6 @@
 const STORAGE_KEY = "nyc_infrastructure_complaints_v1";
 const ADMIN_SESSION_KEY = "nyc_admin_logged_in_v1";
-const ADMIN_PASSWORD = "admin123";
-
+// Demo-only admin mode; no authentication or security boundary.
 const AppState = {
     map: null,
     selectedCell: null,

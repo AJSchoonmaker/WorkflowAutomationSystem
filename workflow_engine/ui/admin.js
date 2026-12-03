@@ -16,7 +16,7 @@ function updateAdminUI() {
 
         logoutBtn.style.display = "block";
 
-        adminStatus.textContent = "Admin mode enabled.";
+        adminStatus.textContent = "Demo admin mode enabled (not authenticated).";
     } else {
         adminControls.classList.add("hidden");
 
@@ -27,7 +27,7 @@ function updateAdminUI() {
 
         logoutBtn.style.display = "none";
 
-        adminStatus.textContent = "Admin controls are locked.";
+        adminStatus.textContent = "Demo admin controls are disabled.";
     }
 
     if (typeof renderComplaintList === "function") {
@@ -49,7 +49,7 @@ function loginAdmin() {
 
     const enteredPassword = passwordInput.value;
 
-    if (enteredPassword === ADMIN_PASSWORD) {
+    if (enteredPassword.trim().length > 0) {
         AppState.isAdmin = true;
 
         saveAdminSession();
@@ -58,7 +58,7 @@ function loginAdmin() {
 
         updateAdminUI();
     } else {
-        adminStatus.textContent = "Incorrect password.";
+        adminStatus.textContent = "Enter any non-empty demo value.";
 
         passwordInput.value = "";
     }
