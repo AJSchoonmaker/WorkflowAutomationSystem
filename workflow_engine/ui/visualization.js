@@ -170,6 +170,8 @@ function addControls() {
             </div>
         `;
 
+        L.DomEvent.disableClickPropagation(div);
+        L.DomEvent.disableScrollPropagation(div);
         return div;
     };
 

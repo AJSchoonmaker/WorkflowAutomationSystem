@@ -44,3 +44,13 @@ Local single-user demonstration, not a production municipal service. Demo contro
 ## Author
 
 Anthony Schoonmaker — SUNY New Paltz Computer Science capstone, Spring 2026.
+
+## Screenshots and validation
+
+Actual Edge browser captures using synthetic complaints:
+
+![Priority dashboard](docs/screenshots/dashboard.png)
+
+![Complaint search and snapshot restoration](docs/screenshots/complaint-search.png)
+
+Validated December 2, 2026 on Windows with Python 3.14.4 and Flask 3.1.3: seven unit tests passed, CLI event persistence and HTTP snapshot restart checks passed, and browser checks covered 392 grid cells, map tiles, complaint submission, search, clearing, snapshot restoration, demo generation and repeated switching among all three visualization modes. Grid selection in the automated complaint test used the application selection function. The Python requirements audit reported no known vulnerabilities after the Flask upgrade; this is not a full security certification. Browser tests used synthetic data only.

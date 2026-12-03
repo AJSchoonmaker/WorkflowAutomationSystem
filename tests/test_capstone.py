@@ -41,7 +41,8 @@ class CapstoneTests(unittest.TestCase):
     def test_invalid_snapshot(self):
         self.assertEqual(self.client.put("/api/dashboard",json=[{}]).status_code,400)
     def test_frontend(self):
-        self.assertEqual(self.client.get("/").status_code,200)
+        with self.client.get("/") as response:
+            self.assertEqual(response.status_code,200)
 
 if __name__ == "__main__":
     unittest.main()
