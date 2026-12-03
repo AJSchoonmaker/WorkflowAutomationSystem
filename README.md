@@ -1,70 +1,46 @@
-# Workflow Automation and Orchestration System
+# NYC 311 Workflow Automation System
 
-## Project Overview
-This project implements a rule-based workflow automation system that processes NYC 311 service request data. Each complaint is treated as an independent event that triggers a defined workflow consisting of validation, classification (processed or failed), database storage, and execution logging.
+A Computer Science senior capstone exploring rule-based infrastructure complaint prioritization and geographic monitoring. Manhattan is the interactive dashboard prototype; the separate Python grid utility supports borough bounding boxes.
 
-The system simulates real-world backend automation by ingesting structured event data, applying deterministic rules, and exposing system state through a monitoring interface.
+## Features
 
-## Motivation
-Many operational systems rely on recurring data-processing tasks such as validation, record tracking, and status reporting. These processes are often manual or loosely structured. This project explores how such tasks can be automated through a centralized workflow engine that ensures consistent execution, traceability, and reliability.
+- Leaflet map, grid-based complaint visualization, search, priority queue and synthetic demo data.
+- Browser complaint persistence and explicit save/load of dashboard snapshots to SQLite.
+- Python event scoring, SQLite event storage and legacy high-priority complaint escalation.
+- Flask API with validated grid and snapshot requests.
 
-The project emphasizes backend system design, database integration, and workflow orchestration rather than predictive analytics or frontend-heavy development.
+## Run locally
 
-## Core Features
-- Event-driven workflow execution for each NYC 311 complaint
--Deterministic validation rules (required field checks)
--Classification of records as PROCESSED or FAILED
--SQL-backed storage of complaint data and execution logs
--Scheduled time-based triggers for automated processing
--Interactive monitoring interface for viewing, filtering, and flagging complaints
--Controlled user-submission form that feeds into the same workflow pipeline
+Requires Python 3.10+ and internet access for Leaflet and OpenStreetMap tiles.
 
-## Example Workflows
-1. Dataset Ingestion Workflow
-When an NYC 311 CSV file is loaded:
-Each row is treated as a workflow instance.
-Required fields are validated.
-Valid records are stored in the database as PROCESSED.
-Invalid records are marked FAILED and logged with error details.
-2. Scheduled Aging Check
-On a daily trigger:
-The system identifies complaints that remain open beyond a defined time threshold.
-Matching records are flagged for review.
-Results are logged.
-3. User-Submitted Complaint Workflow
-When a user submits a complaint through the form:
-Input is validated using the same rules as dataset records.
-The complaint enters the same processing pipeline.
-Execution status is recorded in the database.
+```sh
+python -m venv .venv
+# Activate the environment (Windows: .venv\Scripts\activate; macOS/Linux: source .venv/bin/activate)
+python -m pip install -r requirements.txt
+python workflow_engine/main.py --demo
+python workflow_engine/map_api.py
+```
 
-## Technology Stack
-- **Backend:** Python  
-- **Database:** SQLite (local SQL storage)  
-- **Version Control:** Git / GitHub  
-- **Environment:** Local development
-The system is designed for local execution and testing.
+Open http://127.0.0.1:5000. Enable demo controls using any non-empty demo value, select a cell and add a complaint or generate synthetic data. Use the snapshot buttons to explicitly save or load the dashboard. Loading replaces browser complaints after confirmation; saving replaces the single server snapshot. Use synthetic data only.
 
-## System Architecture (High-Level)
-1. Complaint data is ingested (CSV input or user submission).
-2. The workflow engine validates required fields.
-3. Records are classified as PROCESSED or FAILED.
-4. Results are stored in the SQL database.
-5. Execution logs are recorded.
-6. The monitoring interface reads from the database to display system state.
-The interface is read-only for existing records and does not alter workflow logic.
-## Project Status
-The core workflow engine, validation logic, and database schema are currently under implementation. The monitoring interface and scheduled triggers are being integrated in parallel.
+## Architecture
 
-## Future Enhancements
--Expanded dataset compatibility beyond NYC 311
--Additional filtering and reporting views
--Improved scheduling configuration
--Enhanced error reporting structure
--Optional lightweight web-based dashboard
+Browser (HTML/CSS/JavaScript + Leaflet) → same-origin Flask API → SQLite dashboard snapshot. The separate Python workflow engine persists scored events and legacy escalation logs in the same configurable database file. Set WORKFLOW_DB to an alternate file path before launching either process.
 
-## Course Information
-**Course:** CPS 485 – Senior Projects  
-**Semester:** Spring 2026  
+The dashboard uses sequential Cell-N identifiers and its original JavaScript category and location weights. The Python grid utility uses a 20×20 bounding-box grid (A1–T20); its scoring is severity × (size + quantity) × borough weight × grid weight. These models are distinct; dashboard snapshots do not automatically create Python events or escalation logs.
+
+## Tests
+
+```sh
+python -m unittest discover -s tests -v
+```
+
+Tests use temporary SQLite files and Flask's test client. Browser interaction and external map resources require separate manual testing.
+
+## Limitations and security
+
+Local single-user demonstration, not a production municipal service. Demo controls are not authentication. Do not expose the server publicly or enter sensitive information. No automatic NYC 311 ingestion, scheduled processing, SLA enforcement or live municipal integration is claimed. The snapshot API is explicit, not continuous synchronization. See SECURITY-NOTES.md. Historical credentials remain in Git history.
 
 ## Author
-Anthony Schoonmaker
+
+Anthony Schoonmaker — SUNY New Paltz Computer Science capstone, Spring 2026.
